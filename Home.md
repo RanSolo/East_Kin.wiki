@@ -18,12 +18,10 @@
 
 ## The result should be a sequence that positions f before c, c before b, b before e and a before d containing all six jobs abcdef.
 
+[![https://gyazo.com/6f53351eea9198888cb0f3aae95ea93c](https://i.gyazo.com/6f53351eea9198888cb0f3aae95ea93c.png)](https://gyazo.com/6f53351eea9198888cb0f3aae95ea93c)
 
-## works up until the addition of the last required dependant is added
-[![https://gyazo.com/62d5a5a0c0f900e9a57768295d6db457](https://i.gyazo.com/62d5a5a0c0f900e9a57768295d6db457.png)](https://gyazo.com/62d5a5a0c0f900e9a57768295d6db457)
-[![https://gyazo.com/70c9d5e3924d9f7c47fa2388c9093165](https://i.gyazo.com/70c9d5e3924d9f7c47fa2388c9093165.gif)](https://gyazo.com/70c9d5e3924d9f7c47fa2388c9093165)
+### Below the circular dep. validator is working right above it is not.
 
-## Below the circular dep. validator is working right above it is not.
 ## The result should be an error stating that jobs can’t have circular dependencies.
 
 [![https://gyazo.com/46f97daaccb00b9dea55b8f5354f0d95](https://i.gyazo.com/46f97daaccb00b9dea55b8f5354f0d95.png)](https://gyazo.com/46f97daaccb00b9dea55b8f5354f0d95)

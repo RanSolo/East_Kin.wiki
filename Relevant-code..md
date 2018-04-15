@@ -1,10 +1,38 @@
 I added a jobs model to a current website, the jobs scaffold is all done for this code challenge.
+app/controllers/jobs_controller.rb
+```
+## code added to the scaffolded controller.
+  def index
+    @jobs = Job.all
+    @jobs_with_dependancies = find_jobs_with_dependancies(@jobs)
+  end
 
+  private
+
+  def find_jobs_with_dependancies(jobs)
+    collection = []
+    jobs.each do |job|
+      if job.dependant.present?
+        collection.push(job)
+      end
+    end
+    return collection
+  end
+```
+
+Results window calls sort_jobs_by_dependancies helper method with @jobs and @jobs_with_dependancies from the 
+controller.
+views/jobs/index.html.erb
+```
+<h1>Result</h2>
+<h3><%= sort_jobs_by_dependancies(@jobs, @jobs_with_dependancies) %></h3>
+```
 
 app/helpers/job_helper.rb
+See comments.
 ```
 #
-  # This handles an empty database, if there is only one, if there are several
+  # This handles an empty database, if there is only one object and, if there are several
   # with no dependancies, then calls dep helper to handle sorting a collection
   # with dependancies, and prints that result and removes duplicates with
   # .uniq().
@@ -24,7 +52,7 @@ app/helpers/job_helper.rb
 
   #
   # Loops jobs with dependencies gets the dependancy if its dep isn't blank,
-  # pushes it and then, adds the whole array again, deduplicating above.
+  # pushes it and then, adds the whole array again.
   ##
   def dep_helper(jobs, jobs_with_dependancies, result)
     jobs_with_dependancies.each do |job|
@@ -40,6 +68,7 @@ app/helpers/job_helper.rb
     end
   end
 ```
+
 app/models/job.rb
 ```
 class Job < ApplicationRecord

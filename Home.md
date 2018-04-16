@@ -8,4 +8,9 @@ The tricky part was def. the circular dep validation, but you knew that.  I didn
 
 I would really love to move forward in the inteview process, I am a music guy and have built venue and band sites.  So I have done alot of soundcloud/facebook/twitter/youtube/instagram api interaction. And also content management systems to populate songs, pictures, bios, and such.  
 
+Notes:
+
+Validations are only being run on update action.  So when toying in the demo, create the objects, then update their dependancies.  
+
+Also dependant: :destroy is not set up, so if you want to delete a job, make sure nothing depends on it.  Destroying an object can only be done on it's show page.
 

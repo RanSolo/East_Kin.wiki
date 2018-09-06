@@ -1,4 +1,4 @@
-Submission for the MIME code challenge.  
+Submission for code challenge.  
 
 I added a model to one of my websites to demo the code challenge. Feel free to feel around:
 

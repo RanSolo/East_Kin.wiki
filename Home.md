@@ -9,6 +9,3 @@ The tricky part was def. the circular dep validation.  I didn't use active recor
 Notes:
 
 Validations are only being run on update action.  So when toying in the demo, create the objects, then update their dependancies.  
-
-Also dependant: :destroy is not set up, so if you want to delete a job, make sure nothing depends on it.  Destroying an object can only be done on it's show page.
-
